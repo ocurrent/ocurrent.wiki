@@ -2,10 +2,10 @@ Welcome to the OCurrent wiki!
 
 ### OCurrent plugins
 
-* [[docker]]
-* [[fs]]
-* [[git]]
-* [[github]]
-* [[slack]]
+* [[Docker]]
+* [[Fs]]
+* [[Git]]
+* [[Github]]
+* [[Slack]]
 
-Or you can [[write your own plugin|writing-plugins]].
+Or you can [[write your own plugin|Writing-plugins]].
