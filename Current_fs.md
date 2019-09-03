@@ -1,0 +1,1 @@
+This is a very basic plugin that allows you to write to a file. The API is in [plugins/fs/current_fs.mli](https://github.com/ocaml-ci/current/blob/master/plugins/fs/current_fs.mli).
