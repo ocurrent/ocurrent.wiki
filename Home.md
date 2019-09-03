@@ -9,3 +9,7 @@ Welcome to the OCurrent wiki!
 * [[Slack]]
 
 Or you can [[write your own plugin|Writing-plugins]].
+
+### Design and implementation details
+
+* [[The on-disk cache format | Disk cache]]
