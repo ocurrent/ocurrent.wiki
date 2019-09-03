@@ -1,5 +1,9 @@
 Welcome to the OCurrent wiki!
 
+### Introduction
+
+* [[Example pipelines]]
+
 ### OCurrent plugins
 
 * [[Docker]]
