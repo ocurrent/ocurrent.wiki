@@ -8,4 +8,4 @@ Welcome to the OCurrent wiki!
 * [[github]]
 * [[slack]]
 
-Or you can [[writing your own plugin|writing-plugins]].
+Or you can [[write your own plugin|writing-plugins]].
