@@ -14,7 +14,10 @@ module Frob = struct
 
   let id = "frob"
 
-  let build ~switch No_context job key =
+  let build ~switch ~set_running No_context job key =
+    (* Wait in a queue or wait for resources here if needed. *)
+    set_running ();
+    (* Do the work here. *)
     Lwt.return @@ Ok "frobbed"
 
   let pp f key = Fmt.pf f "frob %a" Key.pp key
