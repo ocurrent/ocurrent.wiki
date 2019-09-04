@@ -14,17 +14,15 @@ module Frob = struct
 
   let id = "frob"
 
-  let build ~switch ~set_running No_context job key =
+  let build ~switch No_context job key =
     (* Wait in a queue or wait for resources here if needed. *)
-    set_running ();
+    Current.Job.start job ~level:Current.Level.Harmless >>= fun () ->
     (* Do the work here. *)
     Lwt.return @@ Ok "frobbed"
 
   let pp f key = Fmt.pf f "frob %a" Key.pp key
 
   let auto_cancel = false
-
-  let level _ _ = Current.Level.Harmless
 end
 
 module FC = Current_cache.Make(Frob)
