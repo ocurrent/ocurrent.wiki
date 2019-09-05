@@ -11,8 +11,10 @@ For debugging, you can query the build cache (even while OCurrent is running) li
 
 ```
 $ sqlite3 var/db/sqlite.db
-sqlite> SELECT key, log, ok, value FROM build_cache WHERE builder='docker-build' ORDER BY finished;
+sqlite> SELECT key, job_id, ok, value FROM cache WHERE op='docker-build' ORDER BY finished;
 ```
 
 Here, `key` is the Git commit that was built, `log` is the relative path of the build log, `ok` indicates whether the build passed,
 and `value` is the resulting Docker image (or the error message, if `ok` is false).
+
+For the full schema, see [lib_cache/db.ml](https://github.com/ocaml-ci/current/blob/master/lib_cache/db.ml).
