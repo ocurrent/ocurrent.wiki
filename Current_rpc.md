@@ -16,7 +16,7 @@ dune exec -- rpc_server \
 
 This command will run an OCurrent engine and web server as usual, but it will also accept Cap'n Proto connections. On start-up, it will write out two files:
 
-- `engine.capnp` is a capability file that gives the server's address, public key fingerprint, and authorisation secret. This is what you give to a client to allow them to connect.
+- `engine.cap` is a capability file that gives the server's address, public key fingerprint, and authorisation secret. This is what you give to a client to allow them to connect.
 - `secret-key.pem` is the server's private key. It will automatically generate a new one if the file doesn't exist.
 
 The example listens for connections on a local Unix domain socket. For TCP, use e.g.
@@ -32,13 +32,13 @@ This says to listen on all interfaces (`0.0.0.0`) and that clients can use `exam
 
 There is an example client in [examples/rpc_client.ml](https://github.com/ocaml-ci/current/blob/master/examples/rpc_client.ml).
 
-The first argument is the path to the `engine.capnp` file written by the server.
+The first argument is the path to the `engine.cap` file written by the server.
 This file tells the client how to connect and gives it the secret token to allow access.
 
 If run without further arguments, it queries the server and displays a list of active jobs, e.g.
 
 ```shell
-$ dune exec -- rpc_client ./engine.capnp
+$ dune exec -- rpc_client ./engine.cap
 2019-09-19/103850-docker-build-11b894
 2019-09-19/104747-docker-run-01a31e
 ```
@@ -46,7 +46,7 @@ $ dune exec -- rpc_client ./engine.capnp
 With a job ID, it shows information about that job:
 
 ```shell
-$ dune exec -- rpc_client ./engine.capnp 2019-09-19/103850-docker-build-11b894
+$ dune exec -- rpc_client ./engine.cap 2019-09-19/103850-docker-build-11b894
 Job "2019-09-19/103850-docker-build-11b894":
   Description: docker build {
                               "commit": "946ce0334a15251459d1821c2b63e240d2760106",
@@ -61,7 +61,7 @@ Job "2019-09-19/103850-docker-build-11b894":
 You can also pass the method as a further argument, e.g.
 
 ```shell
-$ dune exec -- rpc_client ./engine.capnp 2019-09-19/103850-docker-build-11b894 rebuild
+$ dune exec -- rpc_client ./engine.cap 2019-09-19/103850-docker-build-11b894 rebuild
 Rebuild scheduled
 ```
 
