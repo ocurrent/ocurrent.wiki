@@ -4,6 +4,7 @@ This handles all the details of starting builds, recording the results, managing
 A minimal example looks something like this:
 
 ```ocaml
+open Lwt.Infix
 open Current.Syntax
 
 module Frob = struct
@@ -14,7 +15,7 @@ module Frob = struct
 
   let id = "frob"
 
-  let build ~switch No_context job key =
+  let build ~switch:_ No_context job _key =
     (* Wait in a queue or wait for resources here if needed. *)
     Current.Job.start job ~level:Current.Level.Harmless >>= fun () ->
     (* Do the work here. *)
