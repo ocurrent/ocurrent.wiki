@@ -6,7 +6,7 @@
 (* Run "docker build" on the latest commit in Git repository [repo]. *)
 let pipeline ~repo () =
   let src = Git.Local.head_commit repo in
-  let image = Docker.build src in
+  let image = Docker.build ~pull:false (`Git src) in
   Docker.run image ~args:["dune"; "exec"; "--";
                           "examples/docker_build_local.exe"; "--help"]
 ```
