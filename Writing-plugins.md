@@ -15,7 +15,7 @@ module Frob = struct
 
   let id = "frob"
 
-  let build ~switch:_ No_context job _key =
+  let build No_context job _key =
     (* Wait in a queue or wait for resources here if needed. *)
     Current.Job.start job ~level:Current.Level.Harmless >>= fun () ->
     (* Do the work here. *)
@@ -41,7 +41,7 @@ The `Current.component` line provides the label for the dot diagrams.
 
 The `build` function does the real work.
 It should try to build the output value from the key and return it.
-If `switch` is turned off, you should try to cancel the operation.
+If you start any operations that need to be cancelled, use `Job.on_cancel` to register a callback.
 `job` can be used for logging.
 
 If you need extra context that shouldn't be part of the key
@@ -61,7 +61,7 @@ Note that for large values you can write the data elsewhere and just use its ide
 For example, the value returned by `Docker.build` is just the image's tag.
 The image itself is stored by Docker.
 
-`auto_cancel` says whether OCurrent should turn off the switch automatically if the build is no longer
+`auto_cancel` says whether OCurrent should cancel the job automatically if the build is no longer
 needed. For example, if you're building a Git commit and then the user makes another commit, you can decide
 whether it would be better to continue with the old build (while also building the new commit), or abort it.
 
