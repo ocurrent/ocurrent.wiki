@@ -12,8 +12,6 @@ dune exec -- rpc_server \
   --capnp-listen-address=unix:/tmp/ocurrent.sock
 ```
 
-**Note:** This example uses the option names for the Git version of [capnp-rpc][]. The release version's options don't have the `capnp-` prefix. Use `--help` if unsure.
-
 This command will run an OCurrent engine and web server as usual, but it will also accept Cap'n Proto connections. On start-up, it will write out two files:
 
 - `engine.cap` is a capability file that gives the server's address, public key fingerprint, and authorisation secret. This is what you give to a client to allow them to connect.
