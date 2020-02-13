@@ -4,6 +4,7 @@ Welcome to the OCurrent wiki!
 
 * [[Example pipelines]]
 * [Skeleton project](https://github.com/ocurrent/ocurrent-skeleton) - a template for new projects
+* [API docs](https://ocurrent.github.io/ocurrent/index.html)
 
 ### OCurrent plugins
 
