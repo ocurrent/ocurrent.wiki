@@ -12,7 +12,7 @@ Welcome to the OCurrent wiki!
 * [[Current_git]]
 * [[Current_github]]
 * [[Current_slack]]
-* [[Current_rpc]] (control OCurrent remotely via Cap'n Proto)
+* [[Current_rpc]] - control OCurrent remotely via Cap'n Proto
 
 Or you can [[write your own plugin|Writing-plugins]].
 
