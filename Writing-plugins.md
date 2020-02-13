@@ -73,4 +73,4 @@ As well as caching build operations (which take a key and produce a value), you 
 
 See the [Current_cache][] API for more information.
 
-[Current_cache]: https://github.com/ocurrent/ocurrent/blob/master/lib_cache/current_cache.mli
+[Current_cache]: https://ocurrent.github.io/ocurrent/current/Current_cache/index.html
