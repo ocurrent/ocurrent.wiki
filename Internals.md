@@ -137,7 +137,7 @@ utop # Term.Executor.run result |> Current_incr.observe;;
 
 ## Static analysis
 
-As well as an incremental result value, as described above, a `Term.t` also includes a "static" component. It's defined like this:
+As well as an incremental result value, as described above, a `Term.t` also includes a "static" component. `Term.t` is defined like this:
 
 ```ocaml
 type 'a t = {
@@ -148,9 +148,10 @@ type 'a t = {
 }
 ```
 
-`v` is the dynamic (incremental) part. The rest is "static" information used to generate the diagrams. Note however that the "static" part can contain incremental components too in some cases. For example, a `bind` operation generates new bits of pipeline at runtime depending on its dynamic input.
+`v` is the dynamic (incremental) part. The rest is "static" information about the shape of the pipeline, used to generate the diagrams. Note however that the "static" part can contain incremental components too in some cases. For example, a `bind` operation generates new bits of pipeline at runtime depending on its dynamic input.
 
-Internally, `lib_term/current_term.ml` defines the `map` function like this:
+The combinators in `Term` build up new terms with the correct static and dynamic parts.
+For example, `lib_term/current_term.ml` defines the `Term.map` function like this:
 
 ```ocaml
 let map f x =
@@ -176,7 +177,7 @@ You can also use `pp_dot` instead of `pp`, to generate a graphviz dot file.
 
 ## OCurrent
 
-The above sections describe the internal libraries which are used by the main OCurrent library in `lib`.
+The above sections describe the internal libraries that are used by the main OCurrent library (in `lib`).
 This extends `Current_term` with primitives that use `Lwt` to run jobs asynchronously, a database
 to persist results, support for collecting log files, etc.
 
