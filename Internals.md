@@ -137,7 +137,19 @@ utop # Term.Executor.run result |> Current_incr.observe;;
 
 ## Static analysis
 
-As well as an incremental result value, as described above, a `Term.t` also includes a "static" component.
+As well as an incremental result value, as described above, a `Term.t` also includes a "static" component. It's defined like this:
+
+```ocaml
+type 'a t = {
+  id : Id.t;
+  bind : bind_context;
+  ty : metadata_ty;
+  v : 'a Dyn.t Current_incr.t;
+}
+```
+
+`v` is the dynamic (incremental) part. The rest is "static" information used to generate the diagrams. Note however that the "static" part can contain incremental components too in some cases. For example, a `bind` operation generates new bits of pipeline at runtime depending on its dynamic input.
+
 Internally, `lib_term/current_term.ml` defines the `map` function like this:
 
 ```ocaml
