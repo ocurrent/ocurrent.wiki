@@ -16,10 +16,8 @@ This library is very small and has no dependencies, and can be useful even outsi
 Let's try it out. You can get an interactive environment with:
 
 ```bash
-git clone https://github.com/ocurrent/ocurrent.git
-cd ocurrent
-dune build @install
-dune utop
+opam depext -i current utop
+utop
 ```
 
 ```ocaml
@@ -48,7 +46,7 @@ y is now 42
 
 If you run `propagate` again, it will not display `y is now 42` again, as the value hasn't changed.
 
-For more information about this library, see [current_incr.mli](https://github.com/ocurrent/ocurrent/blob/master/lib_incr/current_incr.mli).
+For more information about this library, see the [Current_incr API docs](https://ocurrent.github.io/ocurrent/current_incr/Current_incr/index.html).
 
 ## Errors and pending results
 
@@ -101,7 +99,7 @@ utop # Term.fail "Crashed"
 This pipeline catched the error at the start and successfully returns "bad".
 
 `Term.state` is similar, but also gives access to active values.
-For example, when testing a PR on GitHub your pipeline may want to catch the "active" state and then set the GitHub commit status to "pending".
+For example, when testing a PR on GitHub your pipeline may want to handle the "active" state to set the GitHub commit status to "pending".
 
 To make any real use of `Term`, you'll need to provide some "primitive" operations that do something interesting.
 For example:
@@ -122,7 +120,7 @@ let await_approval x =
 ```
 
 `await_approval x` is a term that is pending until `approved` is `true`, then returns `x`.
-`Term.component` provides a label for the static analysis, `let> x = x` gets the current value of term `x`, and the body is an incremental value with the result.
+`Term.component` provides a label for the static analysis, `let> x = x` gets the current value of term `x` (and records the static dependency on `x`), and the body is an incremental value with the result.
 You can use it like this:
 
 ```ocaml
