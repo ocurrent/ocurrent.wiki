@@ -22,18 +22,12 @@ $ git clone https://github.com/ocurrent/ocurrent.git
 $ cd ocurrent/
 $ opam install --deps-only -t .
 $ dune exec -- ./examples/docker_build_local.exe .
+   current_web [INFO] Starting web server: (TCP (Port 8080))
+       current [INFO] Result: Running
 [...]
-    current [INFO] Evaluation complete:
-                     Result: Pending
-                     Watching: [/home/user/ocurrent/#refs/heads/master;
-                                HEAD(/home/user/ocurrent/)]
+current.docker [INFO] Built docker image sha256:caf89896b8ad0fe08dede715b3b0f73815b4c6e7687dc0b38cb4a269a5ce7106
 [...]
-current.docker [INFO] Build of docker image "build-of-d75e33fd875d80cd8e0cddf83904dd6d7aea12d3" succeeded
-[...]
-    current [INFO] Evaluation complete:
-                     Result: Ok ()
-                     Watching: [/home/user/ocurrent/#refs/heads/master;
-                                HEAD(/home/user/ocurrent/)]
+       current [INFO] Result: Ok: ()
 ```
 
 If you make a new commit or change branch (e.g. `git checkout -b test HEAD~1`) then OCurrent will
@@ -49,6 +43,10 @@ what the next part of the pipeline should be by looking at a concrete input.
 However, using `bind` limits OCurrent's ability to analyse the pipeline,
 because it must wait for the input to be ready before knowing what happens
 next.
+It is almost never necessary to use a bind, and many large pipelines (such as
+ocaml-ci) don't use any.
+If you feel you must use a bind, consider using `let**` instead, which at least
+allows you to label the box in the diagram.
 
 OCurrent has a small core language (in `lib` and `lib_term`), but most
 functionality is added by external libraries. See the [plugins][] directory for
