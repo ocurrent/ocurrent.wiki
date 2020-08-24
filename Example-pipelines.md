@@ -18,7 +18,7 @@ executes the example with `--help` to check that it runs.
 You can test it using a clone of the OCurrent repository itself:
 
 ```bash
-$ git clone https://github.com/talex5/ocurrent.git
+$ git clone https://github.com/ocurrent/ocurrent.git
 $ cd ocurrent/
 $ dune exec -- ./examples/docker_build_local.exe .
 [...]
@@ -107,7 +107,7 @@ versions of the compiler and the Dockerfile just selects one of them).
 
 The generated images are then tagged with the compiler version used to build them.
 
-[build_matrix.ml]: https://github.com/talex5/ocurrent/blob/master/examples/build_matrix.ml
-[docker_build_local.ml]: https://github.com/talex5/ocurrent/blob/master/examples/docker_build_local.ml
-[plugins]: https://github.com/talex5/ocurrent/blob/master/plugins
+[build_matrix.ml]: https://github.com/ocurrent/ocurrent/blob/master/examples/build_matrix.ml
+[docker_build_local.ml]: https://github.com/ocurrent/ocurrent/blob/master/examples/docker_build_local.ml
+[plugins]: https://github.com/ocurrent/ocurrent/blob/master/plugins
 [graphviz]: https://graphviz.org/
