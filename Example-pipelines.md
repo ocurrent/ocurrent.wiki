@@ -20,6 +20,7 @@ You can test it using a clone of the OCurrent repository itself:
 ```bash
 $ git clone https://github.com/ocurrent/ocurrent.git
 $ cd ocurrent/
+$ opam install --deps-only -t .
 $ dune exec -- ./examples/docker_build_local.exe .
 [...]
     current [INFO] Evaluation complete:
