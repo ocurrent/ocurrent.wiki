@@ -96,7 +96,7 @@ utop # Term.fail "Crashed"
 - : string Current_term__.Output.t = Ok "bad"
 ```
 
-This pipeline catched the error at the start and successfully returns "bad".
+This pipeline catches the error at the start and successfully returns "bad".
 
 `Term.state` is similar, but also gives access to active values.
 For example, when testing a PR on GitHub your pipeline may want to handle the "active" state to set the GitHub commit status to "pending".
